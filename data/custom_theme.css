@@ -1,0 +1,10 @@
+/* Sobreescritura de tema editable en vivo sin recompilar.
+ * Descomenta cualquier variable y guarda este archivo para aplicarla al instante.
+ *
+ * :root {
+ *   --accent-taxi: #e5a922;
+ *   --accent-trucker: #d96b27;
+ *   --bg-canvas: #121417;
+ *   --bg-panel: #191d22;
+ * }
+ */

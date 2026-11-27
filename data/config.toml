@@ -1,0 +1,24 @@
+# Configuracion editable en caliente de FZ GPS (recarga automatica al guardar)
+
+[window]
+always_on_top = false
+default_mode = "launcher"
+
+[taxi]
+default_ficha = 20
+tick_seconds = 15
+avg_speed_kmh = 92.0
+central_x = 1753.0
+central_y = -1952.0
+central_nombre = "Central de Taxistas (Unity Station)"
+
+[camionero]
+nivel_actual = 2
+
+[chatlog]
+# Desactivado por defecto. Lectura estrictamente pasiva (FILE_SHARE_READ/WRITE/DELETE), cero inyeccion.
+enabled = false
+path = "%USERPROFILE%\\Documents\\GTA San Andreas User Files\\SAMP\\chatlog.txt"
+poll_ms = 500
+# [USER_EDITABLE_TEMPLATE] Palabras clave para detectar pedidos de taxi en chatlog.txt
+taxi_keywords = ["solicita un taxi", "servicio de taxi", "pidio un taxi", "llamada de taxi"]

@@ -1,0 +1,14 @@
+src-tauri/target/
+src-tauri/.cargo/
+dist_portable/
+Abrir_FZ_GPS.bat
+implementation_plan.md
+task.md
+lessons.md
+walkthrough.md
+*.pid
+verification_*.png
+.DS_Store
+Thumbs.db
+*.zip
+release_share/

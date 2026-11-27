@@ -1,0 +1,486 @@
+{
+  "server": "FenixZone RP (S1 - s1.fenixzone.com:7777)",
+  "vehiculos": [
+    {
+      "nombre": "Yankee",
+      "tipo": "Estandar",
+      "nota": "Camion base del trabajo de camionero."
+    },
+    {
+      "nombre": "Boxville negro",
+      "tipo": "VIP",
+      "nota": "Unidad disponible con membresia VIP."
+    }
+  ],
+  "comandos": [
+    {
+      "cmd": "/trabajo camionero",
+      "desc": "Tomar el trabajo en el deposito"
+    },
+    {
+      "cmd": "/cargar camion",
+      "desc": "Elegir la carga en la zona de carga"
+    },
+    {
+      "cmd": "/arrancar",
+      "desc": "Encender el motor del camion"
+    },
+    {
+      "cmd": "/abandonar carga",
+      "desc": "Cancelar el viaje actual"
+    },
+    {
+      "cmd": "/cp camionero",
+      "desc": "Remarcar el checkpoint activo"
+    }
+  ],
+  "depositos": [
+    {
+      "id": "easter-basin-sf",
+      "nombre": "Easter Basin (SF)",
+      "region": "San Fierro · Puerto",
+      "x": -1561.1,
+      "y": 311.1,
+      "principal": true,
+      "nota": "Deposito principal de carga verificado. Salida rapida hacia el Tunel de Flint."
+    },
+    {
+      "id": "easter-basin-yard",
+      "nombre": "Easter Basin Muelle (SF)",
+      "region": "San Fierro · Playa de carga",
+      "x": -1640.7,
+      "y": 311.9,
+      "principal": false,
+      "nota": "Sector interno de carga de camiones en Easter Basin."
+    }
+  ],
+  "atajo_troncal": {
+    "nombre": "Tunel de Flint (Easter Tunnel)",
+    "x": -1577.9,
+    "y": -781.6,
+    "ahorro_ida_m": 322,
+    "ahorro_iv_m": 644,
+    "nota": "Borde aeropuerto SF -> Tunel de Flint -> Puente de Flint. Ahorra 644 m ida y vuelta y 19 m de subida frente al rodeo norte."
+  },
+  "niveles": [
+    {
+      "nivel": 1,
+      "viajes_req": 0,
+      "pago_base": 1250,
+      "drogas": "2 med + 1g crack",
+      "armas": "2 piezas"
+    },
+    {
+      "nivel": 2,
+      "viajes_req": 50,
+      "pago_base": 1500,
+      "drogas": "4 med + 2g crack",
+      "armas": "5 piezas"
+    },
+    {
+      "nivel": 3,
+      "viajes_req": 100,
+      "pago_base": 1750,
+      "drogas": "6 med + 3g crack",
+      "armas": "7 piezas"
+    },
+    {
+      "nivel": 4,
+      "viajes_req": 150,
+      "pago_base": 2000,
+      "drogas": "8 med + 4g crack",
+      "armas": "7 piezas"
+    },
+    {
+      "nivel": 5,
+      "viajes_req": 200,
+      "pago_base": 2250,
+      "drogas": "10 med + 5g crack",
+      "armas": "7 piezas"
+    },
+    {
+      "nivel": 6,
+      "viajes_req": 250,
+      "pago_base": 2500,
+      "drogas": "12 med + 6g crack",
+      "armas": "7 piezas"
+    }
+  ],
+  "rutas": [
+    {
+      "id": "ropa-rodeo-sur",
+      "cargo": "Ropa",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Rodeo Sur (Victim / Didier)",
+      "zona": "Rodeo",
+      "x": 458.5,
+      "y": -1508.2,
+      "distancia_ref_km": 4.19,
+      "atajo": "Tunel de Flint -> Puente de Flint -> doblar a la izquierda al entrar a Rodeo. Entrega mas corta del server."
+    },
+    {
+      "id": "ropa-rodeo-norte",
+      "cargo": "Ropa",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Rodeo Norte (ProLaps)",
+      "zona": "Rodeo",
+      "x": 507.7,
+      "y": -1372.1,
+      "distancia_ref_km": 4.26,
+      "atajo": "Tunel de Flint -> Puente de Flint -> subir 3 cuadras por Av. Rodeo."
+    },
+    {
+      "id": "ropa-downtown-zip",
+      "cargo": "Ropa",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Downtown LS (ZIP)",
+      "zona": "Downtown Los Santos",
+      "x": 1454.3,
+      "y": -1144.0,
+      "distancia_ref_km": 5.35,
+      "atajo": "Subir por Av. Rodeo y cruzar recto al este por Market. Ahorra 1.03 km frente a la autopista sur."
+    },
+    {
+      "id": "ropa-ganton-binco",
+      "cargo": "Ropa",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Ganton (Binco)",
+      "zona": "Ganton",
+      "x": 2234.9,
+      "y": -1690.0,
+      "distancia_ref_km": 6.10,
+      "atajo": "Puente de Flint -> autopista sur completa pasando Unity sin semaforos hasta subir a Ganton."
+    },
+    {
+      "id": "247-mulholland-oeste",
+      "cargo": "24/7",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "24/7 Mulholland Oeste",
+      "zona": "Mulholland",
+      "x": 1000.7,
+      "y": -906.0,
+      "distancia_ref_km": 4.83,
+      "atajo": "Av. Rodeo hacia el norte y empalme directo por Vinewood Blvd."
+    },
+    {
+      "id": "247-temple-mulholland-este",
+      "cargo": "24/7",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "24/7 Temple / Mulholland Este",
+      "zona": "Temple",
+      "x": 1338.3,
+      "y": -911.3,
+      "distancia_ref_km": 5.17,
+      "atajo": "Mismo trazo que Mulholland Oeste, seguir recto al este sobre Vinewood Blvd."
+    },
+    {
+      "id": "247-unity-idlewood",
+      "cargo": "24/7",
+      "legal": true,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "24/7 Idlewood / Unity Station",
+      "zona": "Idlewood",
+      "x": 1839.3,
+      "y": -1831.5,
+      "distancia_ref_km": 5.57,
+      "atajo": "Recto por Autopista Sur LS (Verona -> Commerce -> salida Unity)."
+    },
+    {
+      "id": "armas-ocean-docks-sur",
+      "cargo": "Armas",
+      "legal": false,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Armas · Ocean Docks Fabrica 1 (Armero)",
+      "zona": "Ocean Docks",
+      "x": 2167.0,
+      "y": -2273.2,
+      "distancia_ref_km": 6.31,
+      "atajo": "Autopista Sur LS directo hasta la bajada portuaria de Ocean Docks (zona Fabrica de Armas). Carga ilegal: otorga Piezas de Armas con riesgo policial."
+    },
+    {
+      "id": "armas-ocean-docks-willowfield",
+      "cargo": "Armas",
+      "legal": false,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Armas · Ocean Docks Fabrica 2 (Willowfield)",
+      "zona": "Ocean Docks",
+      "x": 2485.0,
+      "y": -2117.2,
+      "distancia_ref_km": 6.52,
+      "atajo": "Autopista Sur LS hasta el borde industrial Willowfield / Ocean Docks. Carga ilegal: otorga Piezas de Armas con riesgo policial."
+    },
+    {
+      "id": "drogas-east-ls-reciclaje",
+      "cargo": "Drogas",
+      "legal": false,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Drogas · East Los Santos (Reciclaje)",
+      "zona": "East Los Santos",
+      "x": 2443.6,
+      "y": -1425.3,
+      "distancia_ref_km": 6.41,
+      "atajo": "Av. Rodeo -> Market -> cruce este hacia Centro de Reciclaje en East LS. Carga ilegal: otorga Medicamentos y Crack con riesgo policial."
+    },
+    {
+      "id": "drogas-ocean-docks-este",
+      "cargo": "Drogas",
+      "legal": false,
+      "verified": true,
+      "template_tag": null,
+      "deposito_id": "easter-basin-sf",
+      "nombre": "Drogas · Ocean Docks Fabrica Este",
+      "zona": "Ocean Docks",
+      "x": 2508.4,
+      "y": -2116.2,
+      "distancia_ref_km": 6.55,
+      "atajo": "Autopista Sur LS hasta galpones clandestinos del sector este de Ocean Docks. Carga ilegal: otorga Medicamentos y Crack con riesgo policial."
+    }
+  ],
+  "transportista": {
+    "requisito": "Camionero Nivel 3 + DFT-30 (propio o alquilado)",
+    "vehiculo": "DFT-30 ($230.000 Wang Cars SF + $13.500 traba · PD -$2.300/h · 127 km/h · baul 8)",
+    "cadencia_llamadas": "Llamada automatica cada 5 min. Responder por chat normal (Si / Ok / Voy). Si el viaje pasa 5 min se pierde el turno siguiente.",
+    "bases": [
+      {
+        "id": "base-transportista-lv",
+        "nombre": "Sede Transportista (LV)",
+        "region": "Las Venturas · Aeropuerto",
+        "x": 1520.0,
+        "y": 1460.0,
+        "nota": "Punto para tomar el trabajo (requiere Camionero Lvl 3 y DFT-30)."
+      },
+      {
+        "id": "wang-cars-dft30",
+        "nombre": "Wang Cars (DFT-30)",
+        "region": "San Fierro · Doherty",
+        "x": -1994.0,
+        "y": -39.8,
+        "nota": "Concesionaria donde se compra el DFT-30 ($230.000 + $13.500 traba)."
+      },
+      {
+        "id": "carga-hunter-quarry",
+        "nombre": "Carga: Cantera",
+        "region": "Bone County · Hunter Quarry",
+        "x": 598.9,
+        "y": 871.3,
+        "nota": "Zona principal de carga de piedras, tubo gigante y madera."
+      },
+      {
+        "id": "carga-sprunk-montgomery",
+        "nombre": "Carga: Montgomery",
+        "region": "Red County · Sprunk",
+        "x": 1302.1,
+        "y": 312.0,
+        "nota": "Zona de carga de bebidas Sprunk hacia Whitewood Estates."
+      },
+      {
+        "id": "carga-whitewood-lv",
+        "nombre": "Carga: Whitewood",
+        "region": "Las Venturas · Whitewood Estates",
+        "x": 1027.5,
+        "y": 2085.9,
+        "nota": "Zona de carga/descarga de Sprunk y containers."
+      }
+    ],
+    "comandos": [
+      {
+        "cmd": "/gps",
+        "desc": "Ubicar sede en Aeropuerto LV o puntos clave"
+      },
+      {
+        "cmd": "Si, en camino",
+        "desc": "Responder por chat normal al recibir la llamada cada 5 min"
+      },
+      {
+        "cmd": "/localizar",
+        "desc": "Ubicar tu DFT-30 en el mapa"
+      },
+      {
+        "cmd": "/llenar tanque",
+        "desc": "Cargar combustible al DFT-30 en estacion"
+      },
+      {
+        "cmd": "/ayuda trabajos",
+        "desc": "Ver estado y requisitos del trabajo"
+      }
+    ],
+    "niveles": [
+      {
+        "nivel": 1,
+        "viajes_req": 0,
+        "pago_base": 2150,
+        "bonus_vip": 50
+      },
+      {
+        "nivel": 2,
+        "viajes_req": 50,
+        "pago_base": 2300,
+        "bonus_vip": 100
+      },
+      {
+        "nivel": 3,
+        "viajes_req": 100,
+        "pago_base": 2450,
+        "bonus_vip": 150
+      },
+      {
+        "nivel": 4,
+        "viajes_req": 150,
+        "pago_base": 2600,
+        "bonus_vip": 200
+      },
+      {
+        "nivel": 5,
+        "viajes_req": 200,
+        "pago_base": 2750,
+        "bonus_vip": 250
+      },
+      {
+        "nivel": 6,
+        "viajes_req": 250,
+        "pago_base": 2900,
+        "bonus_vip": 300
+      }
+    ],
+    "rutas": [
+      {
+        "id": "transp-cantera-market",
+        "categoria": "Corto",
+        "carga": "Piedras",
+        "nombre": "Cantera -> Market (Piedras)",
+        "origen_nombre": "Hunter Quarry (Cantera)",
+        "origen_x": 598.9,
+        "origen_y": 871.3,
+        "destino_nombre": "Market (LS)",
+        "destino_x": 1132.8,
+        "destino_y": -1357.8,
+        "tiempo_ref": "~3 min",
+        "conviene": "Recomendada",
+        "verified": true,
+        "atajo": "Recorrido verde (corto). Bajar por autopista sur de LV hacia Red County y entrar directo a Market."
+      },
+      {
+        "id": "transp-cantera-doherty",
+        "categoria": "Corto",
+        "carga": "Tubo gigante",
+        "nombre": "Cantera -> Doherty (Tubo gigante)",
+        "origen_nombre": "Hunter Quarry (Cantera)",
+        "origen_x": 598.9,
+        "origen_y": 871.3,
+        "destino_nombre": "Obra Doherty (SF)",
+        "destino_x": -1994.0,
+        "destino_y": -39.8,
+        "tiempo_ref": "~3 min",
+        "conviene": "Recomendada",
+        "verified": true,
+        "atajo": "Recorrido verde (corto). Salir con cuidado de la cantera (el DFT-30 carga peso adelante) y cruzar el puente hacia San Fierro."
+      },
+      {
+        "id": "transp-montgomery-whitewood",
+        "categoria": "Medio",
+        "carga": "Sprunk",
+        "nombre": "Montgomery -> Whitewood (Sprunk)",
+        "origen_nombre": "Sprunk Montgomery",
+        "origen_x": 1302.1,
+        "origen_y": 312.0,
+        "destino_nombre": "Whitewood Estates (LV)",
+        "destino_x": 1027.5,
+        "destino_y": 2085.9,
+        "tiempo_ref": "~3-4 min",
+        "conviene": "Recomendada",
+        "verified": true,
+        "atajo": "Recorrido marron (medio). Cruzar puente norte de Montgomery directo por la autopista oeste de Las Venturas."
+      },
+      {
+        "id": "transp-whitewood-easter-basin",
+        "categoria": "Medio",
+        "carga": "Containers",
+        "nombre": "Whitewood -> Easter Basin (Containers)",
+        "origen_nombre": "Whitewood Estates (LV)",
+        "origen_x": 1027.5,
+        "origen_y": 2085.9,
+        "destino_nombre": "Easter Basin (SF)",
+        "destino_x": -1561.1,
+        "destino_y": 311.1,
+        "tiempo_ref": "~4-5 min",
+        "conviene": "Atajos",
+        "verified": true,
+        "atajo": "Recorrido marron (medio). Tomar autopista oeste hacia Tierra Robada / puente Garver directo a los muelles de SF."
+      },
+      {
+        "id": "transp-cantera-angel-pine",
+        "categoria": "Medio",
+        "carga": "Madera",
+        "nombre": "Cantera -> Angel Pine (Madera)",
+        "origen_nombre": "Hunter Quarry (Cantera)",
+        "origen_x": 598.9,
+        "origen_y": 871.3,
+        "destino_nombre": "Angel Pine (Whetstone)",
+        "destino_x": -2144.6,
+        "destino_y": -2398.2,
+        "tiempo_ref": "~4:30-5:30 min",
+        "conviene": "Atajos",
+        "verified": true,
+        "atajo": "Recorrido ajustado al limite de 5 min. Recortar por senderos de tierra en Whetstone y frenar antes de curvas cerradas con el DFT-30."
+      },
+      {
+        "id": "transp-sobell-ocean-docks",
+        "categoria": "Largo",
+        "carga": "Vagon",
+        "nombre": "Sobell Rail Yards -> Ocean Docks (Vagon)",
+        "origen_nombre": "Sobell Rail Yards (LV)",
+        "origen_x": 2836.6,
+        "origen_y": 1743.1,
+        "destino_nombre": "Ocean Docks (LS)",
+        "destino_x": 2515.3,
+        "destino_y": -2372.2,
+        "tiempo_ref": "~5-6 min",
+        "conviene": "Larga / Evaluar",
+        "verified": true,
+        "atajo": "Recorrido rojo (largo). Autopista este de LV directa hasta el puerto sureste de Los Santos; suele superar el ciclo de 5 min."
+      },
+      {
+        "id": "transp-cantera-esplanade-north",
+        "categoria": "Largo",
+        "carga": "Importacion",
+        "nombre": "Cantera -> Esplanade North (Muelles SF)",
+        "origen_nombre": "Hunter Quarry (Cantera)",
+        "origen_x": 598.9,
+        "origen_y": 871.3,
+        "destino_nombre": "Esplanade North (SF)",
+        "destino_x": -1930.0,
+        "destino_y": 1432.9,
+        "tiempo_ref": "~7-8 min",
+        "conviene": "Larga / Evaluar",
+        "verified": true,
+        "atajo": "Recorrido rojo (el mas largo del trabajo). Consume mas nafta y retrasa la siguiente llamada; muchos transportistas prefieren evitarlo."
+      }
+    ]
+  }
+}

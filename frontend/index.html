@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FZ&#8209;GPS | Terminal de Despacho San Andreas</title>
+  <link rel="stylesheet" href="styles.css">
+  <style id="user-custom-theme"></style>
+  <script src="app.js" defer></script>
+</head>
+<body data-view="launcher" data-mode="taxi">
+  <img
+    id="map-source-img"
+    class="map-preloader"
+    width="1536"
+    height="1536"
+    fetchpriority="high"
+    decoding="async"
+    alt="Mapa tactico de San Andreas"
+  >
+
+  <main id="app-root" class="app-root">
+    <section id="view-launcher" class="view-launcher" aria-labelledby="launcher-heading">
+      <div class="launcher-frame">
+        <header class="launcher-header">
+          <div class="launcher-brand-row">
+            <span class="brand-badge">FZ&#8209;GPS</span>
+            <span class="badge-chip">S1&#8209;FZ</span>
+            <span class="badge-chip">GPS&#8209;SA</span>
+          </div>
+          <h1 id="launcher-heading" tabindex="-1">Terminal de Despacho San Andreas</h1>
+          <p class="launcher-lead">Elegi tu consola operativa para salir a ruta con calculo vial sobre el mapa completo de San Andreas.</p>
+        </header>
+
+        <div class="launcher-grid">
+          <button type="button" class="mode-plate mode-plate--taxi" data-launch-mode="taxi">
+            <span class="mode-plate__head">
+              <span class="mode-plate__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 17h14v-5l-2-5H7l-2 5z"></path>
+                  <path d="M9 7V5h6v2"></path>
+                  <circle cx="7.5" cy="17.5" r="1.5"></circle>
+                  <circle cx="16.5" cy="17.5" r="1.5"></circle>
+                </svg>
+              </span>
+              <span class="mode-plate__title">TAXI</span>
+              <kbd class="keycap">1</kbd>
+            </span>
+            <span class="mode-plate__desc">Busqueda fonetica instantanea y rutas calle por calle con /ficha.</span>
+            <span class="mode-plate__meta">
+              <span id="launcher-taxi-count" class="tabular">217 puntos cargados</span>
+              <span class="mode-plate__cta">Abrir consola</span>
+            </span>
+          </button>
+
+          <button type="button" class="mode-plate mode-plate--trucker" data-launch-mode="camionero">
+            <span class="mode-plate__head">
+              <span class="mode-plate__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 4h14v12H1z"></path>
+                  <path d="M15 8h4l4 4v4h-8z"></path>
+                  <circle cx="5.5" cy="18" r="2"></circle>
+                  <circle cx="18.5" cy="18" r="2"></circle>
+                </svg>
+              </span>
+              <span class="mode-plate__title">CAMIONERO</span>
+              <kbd class="keycap">2</kbd>
+            </span>
+            <span class="mode-plate__desc">Deposito Easter Basin, las 11 entregas S1 (legales e ilegales) y tabla de pagos.</span>
+            <span class="mode-plate__meta">
+              <span id="launcher-trucker-count" class="tabular">11 rutas · Lvl 1 a 6</span>
+              <span class="mode-plate__cta">Abrir consola</span>
+            </span>
+          </button>
+        </div>
+
+        <footer class="launcher-footer">
+          <div id="launcher-status-strip" class="status-strip tabular">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="launcher-status-text">S1&#8209;FZ · 217 ubicaciones · 27.083 nodos viales · Recarga en vivo</span>
+          </div>
+          <div class="launcher-footer-actions">
+            <span class="copyright-tag">&copy; 2026 Lyra Zharkov</span>
+            <span class="hint-line">Atajos: <kbd class="keycap keycap--sm">1</kbd> Taxi · <kbd class="keycap keycap--sm">2</kbd> Camionero</span>
+            <button type="button" class="btn btn--ghost btn--sm" data-action="open-data-folder">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+              <span>Abrir carpeta</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <section id="view-workspace" class="view-workspace" hidden aria-label="Consola de navegacion">
+      <header id="topbar" class="topbar">
+        <div class="topbar__group topbar__brand-group">
+          <button type="button" id="btn-go-launcher" class="brand-btn" title="Volver a la pantalla inicial">
+            <span class="brand-btn__mark">FZ&#8209;GPS</span>
+          </button>
+
+          <div class="mode-switch" role="group" aria-label="Modo operativo">
+            <button type="button" id="btn-mode-taxi" class="mode-switch__btn" data-switch-mode="taxi" aria-pressed="true">
+              <span>TAXI</span>
+              <kbd class="keycap keycap--xs">1</kbd>
+            </button>
+            <button type="button" id="btn-mode-camionero" class="mode-switch__btn" data-switch-mode="camionero" aria-pressed="false">
+              <span>CAMIONERO</span>
+              <kbd class="keycap keycap--xs">2</kbd>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar__group topbar__camera-group" role="group" aria-label="Camaras rapidas del mapa">
+          <button type="button" class="btn btn--cam" data-camera="SA">SA</button>
+          <button type="button" class="btn btn--cam" data-camera="LS">LS</button>
+          <button type="button" class="btn btn--cam" data-camera="SF">SF</button>
+          <button type="button" class="btn btn--cam" data-camera="LV">LV</button>
+          <button type="button" class="btn btn--cam btn--cam-route" data-camera="ROUTE">Ver ruta</button>
+        </div>
+
+        <div class="topbar__group topbar__tools-group">
+          <button type="button" id="btn-toggle-pins" class="btn btn--tool" aria-pressed="true" title="Mostrar u ocultar pines en el mapa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2"></circle>
+            </svg>
+            <span>Pines</span>
+          </button>
+
+          <button type="button" id="btn-toggle-ontop" class="btn btn--tool" aria-pressed="false" title="Mantener ventana encima de otras">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 17v5"></path>
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z"></path>
+            </svg>
+            <span>Encima</span>
+          </button>
+
+          <button type="button" id="btn-toggle-chatlog" class="btn btn--tool" aria-pressed="false" title="Lectura pasiva opcional de chatlog.txt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h16v11H7l-3 3z"></path>
+              <path d="M8 9h8"></path>
+              <path d="M8 12h5"></path>
+            </svg>
+            <span>Chatlog</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-commands"
+            class="btn btn--tool"
+            popovertarget="popover-commands"
+            aria-expanded="false"
+            aria-controls="popover-commands"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>Comandos</span>
+          </button>
+
+          <button type="button" id="btn-open-data" class="btn btn--tool" data-action="open-data-folder" title="Abrir carpeta data externa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <span>Carpeta data</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="warnings-bar" class="warnings-bar" hidden role="status">
+        <div class="warnings-bar__body">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.3 3.9 1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span id="warnings-text"></span>
+        </div>
+        <button type="button" id="btn-dismiss-warnings" class="btn btn--ghost btn--xs" aria-label="Cerrar aviso">Cerrar</button>
+      </div>
+
+      <div id="workspace-main" class="workspace-main">
+        <aside id="side-rail" class="side-rail">
+          <section id="panel-taxi" class="rail-panel" aria-labelledby="taxi-panel-heading">
+            <div class="panel-header-row">
+              <h2 id="taxi-panel-heading" tabindex="-1">Despacho Taxi</h2>
+              <span class="session-pill tabular">Viajes: <strong id="taxi-session-trips">0</strong></span>
+            </div>
+
+            <div class="well-box origin-bar">
+              <div class="origin-bar__info">
+                <span class="micro-label">Estoy aca</span>
+                <strong id="taxi-origin-name" class="origin-bar__name">Central de Taxistas (Unity Station)</strong>
+                <span id="taxi-origin-coords" class="origin-bar__coords tabular">X 1753 · Y -1952</span>
+              </div>
+              <div class="origin-bar__actions">
+                <button type="button" id="btn-taxi-arrived" class="btn btn--accent-taxi btn--sm" disabled title="Mover destino actual a tu origen y sumar 1 viaje">Llegue</button>
+                <button type="button" id="btn-taxi-pick-origin" class="btn btn--surface btn--sm" aria-pressed="false" title="Elegir origen con un clic en el mapa">Marcar</button>
+              </div>
+            </div>
+
+            <div class="search-block">
+              <label for="taxi-search" class="sr-only">Buscar destino en San Andreas</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  id="taxi-search"
+                  class="search-input"
+                  type="search"
+                  placeholder="Escribi un destino (hpc, unity, ganton)"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <kbd class="keycap keycap--xs search-kbd">Ctrl+K</kbd>
+              </div>
+
+              <div class="chip-row" id="taxi-category-chips" role="group" aria-label="Filtrar por categoria">
+                <button type="button" class="chip" data-cat="todos" aria-pressed="true">Todos</button>
+                <button type="button" class="chip" data-cat="rol" aria-pressed="false">Rol</button>
+                <button type="button" class="chip" data-cat="trabajo" aria-pressed="false">Trabajos</button>
+                <button type="button" class="chip" data-cat="salud" aria-pressed="false">Salud</button>
+                <button type="button" class="chip" data-cat="pueblo" aria-pressed="false">Pueblos</button>
+                <button type="button" class="chip" data-cat="barrio" aria-pressed="false">Barrios</button>
+              </div>
+
+              <div class="hotspot-row" id="taxi-hotspot-chips" role="group" aria-label="Puntos frecuentes S1">
+                <span class="micro-label hotspot-label">S1</span>
+                <button type="button" class="chip chip--hotspot" data-hotspot="HPC">HPC</button>
+                <button type="button" class="chip chip--hotspot" data-hotspot="Unity">Unity</button>
+                <button type="button" class="chip chip--hotspot" data-hotspot="Gym de Ganton">Ganton Gym</button>
+                <button type="button" class="chip chip--hotspot" data-hotspot="Lavadero">Lavadero</button>
+                <button type="button" class="chip chip--hotspot" data-hotspot="Blueberry">Blueberry</button>
+                <button type="button" class="chip chip--hotspot" data-hotspot="Montgomery">Montgomery</button>
+              </div>
+            </div>
+
+            <div class="well-box telemetry-box" id="taxi-route-telemetry">
+              <div class="telemetry-grid">
+                <div class="metric-cell">
+                  <span class="micro-label">Distancia</span>
+                  <strong id="taxi-route-dist" class="metric-value tabular">-- km</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="micro-label">ETA aprox.</span>
+                  <strong id="taxi-route-eta" class="metric-value tabular">--</strong>
+                </div>
+                <div class="metric-cell metric-cell--ficha">
+                  <label for="taxi-ficha-input" class="micro-label">/ficha ($2 a $50)</label>
+                  <div class="ficha-inline">
+                    <input
+                      id="taxi-ficha-input"
+                      class="ficha-input tabular"
+                      type="number"
+                      min="2"
+                      max="50"
+                      step="1"
+                      value="20"
+                    >
+                    <strong id="taxi-route-fare" class="metric-value metric-value--accent tabular">~$0</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="telemetry-sub tabular" id="taxi-route-summary">Elegi un destino para calcular ruta calle por calle.</div>
+            </div>
+
+            <div class="cmd-strip" id="taxi-cmd-strip" aria-label="Comandos rapidos de taxi">
+              <button type="button" class="cmd-btn" id="cmd-taxi-ficha-val" data-copy="/ficha 20">/ficha 20</button>
+              <button type="button" class="cmd-btn" data-copy="/ficha">/ficha</button>
+              <button type="button" class="cmd-btn" data-copy="/responder taxi">/responder taxi</button>
+              <button type="button" class="cmd-btn" data-copy="/gps">/gps</button>
+              <button type="button" class="cmd-btn" data-copy="/ayuda trabajos">/ayuda trabajos</button>
+            </div>
+
+            <div id="taxi-selected-card" class="selected-card" hidden>
+              <div class="selected-card__head">
+                <strong id="taxi-selected-name"></strong>
+                <span id="taxi-selected-cat" class="tag-badge"></span>
+              </div>
+              <div id="taxi-selected-meta" class="selected-card__meta tabular"></div>
+              <p id="taxi-selected-note" class="selected-card__note"></p>
+              <div class="selected-card__actions">
+                <button type="button" id="btn-edit-selected-place" class="btn btn--surface btn--xs">
+                  <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                  Editar
+                </button>
+                <button type="button" id="btn-delete-selected-place" class="btn btn--danger btn--xs">
+                  <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"></path>
+                    <path d="M8 6V4h8v2"></path>
+                    <path d="M19 6l-1 14H6L5 6"></path>
+                  </svg>
+                  Borrar
+                </button>
+              </div>
+            </div>
+
+            <div class="results-header">
+              <span class="micro-label" id="taxi-results-count">Resultados</span>
+              <button type="button" id="btn-open-add-place" class="btn btn--surface btn--xs">+ Guardar punto</button>
+            </div>
+
+            <div id="taxi-results" class="results-list" role="listbox" aria-label="Resultados de busqueda"></div>
+          </section>
+
+          <section id="panel-camionero" class="rail-panel" hidden aria-labelledby="trucker-panel-heading">
+            <div class="panel-header-row">
+              <h2 id="trucker-panel-heading" tabindex="-1">Despacho Camionero</h2>
+              <span class="session-pill session-pill--trucker tabular">Lvl <strong id="trucker-level-badge">2</strong></span>
+            </div>
+
+            <div id="trucker-submode-switch" class="submode-switch" role="group" aria-label="Elegir rama de transporte">
+              <button type="button" class="submode-btn" data-submode="camionero" aria-pressed="true">Camionero (SF)</button>
+              <button type="button" class="submode-btn" data-submode="transportista" aria-pressed="false">Transportista (DFT-30)</button>
+            </div>
+
+            <div class="well-box">
+              <span id="trucker-depot-label" class="micro-label">Deposito de salida</span>
+              <div id="trucker-depot-list" class="depot-switch" role="group" aria-label="Seleccionar deposito"></div>
+            </div>
+
+            <div class="chip-row" id="trucker-cargo-chips" role="group" aria-label="Filtrar por tipo de carga">
+              <button type="button" class="chip chip--trucker" data-cargo="Todos" aria-pressed="true">Todos</button>
+              <button type="button" class="chip chip--trucker" data-cargo="Ropa" aria-pressed="false">Ropa</button>
+              <button type="button" class="chip chip--trucker" data-cargo="24/7" aria-pressed="false">24/7</button>
+              <button type="button" class="chip chip--trucker" data-cargo="Armas" aria-pressed="false">Armas</button>
+              <button type="button" class="chip chip--trucker" data-cargo="Drogas" aria-pressed="false">Drogas</button>
+            </div>
+
+            <button type="button" id="btn-focus-tunnel" class="tunnel-banner">
+              <span class="tunnel-banner__head">
+                <strong id="tunnel-title">Tunel de Flint (Easter Tunnel)</strong>
+                <span id="tunnel-saving" class="tag-badge tag-badge--ok tabular">-322 m ida</span>
+              </span>
+              <span id="tunnel-note" class="tunnel-banner__note">Borde aeropuerto SF hacia Puente de Flint. Ahorra 644 m ida y vuelta.</span>
+            </button>
+
+            <div class="well-box telemetry-box" id="trucker-route-telemetry">
+              <div class="telemetry-grid telemetry-grid--two">
+                <div class="metric-cell">
+                  <span class="micro-label">Ruta A*</span>
+                  <strong id="trucker-route-dist" class="metric-value metric-value--trucker tabular">-- km</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="micro-label">ETA camion</span>
+                  <strong id="trucker-route-eta" class="metric-value tabular">--</strong>
+                </div>
+              </div>
+              <p id="trucker-route-shortcut" class="telemetry-note">Elegi una entrega para trazar la salida desde el deposito.</p>
+            </div>
+
+            <div id="trucker-routes" class="results-list results-list--trucker" role="listbox" aria-label="Rutas de camionero"></div>
+
+            <div class="well-box session-box">
+              <div class="session-box__top">
+                <label for="trucker-level-select" class="micro-label">Nivel actual</label>
+                <div class="session-controls">
+                  <select id="trucker-level-select" class="select-input tabular">
+                    <option value="1">Lvl 1 ($1.250)</option>
+                    <option value="2" selected>Lvl 2 ($1.500)</option>
+                    <option value="3">Lvl 3 ($1.750)</option>
+                    <option value="4">Lvl 4 ($2.000)</option>
+                    <option value="5">Lvl 5 ($2.250)</option>
+                    <option value="6">Lvl 6 ($2.500)</option>
+                  </select>
+                  <label id="trucker-vip-wrap" class="vip-toggle" hidden>
+                    <input type="checkbox" id="trucker-vip-toggle">
+                    <span>VIP</span>
+                  </label>
+                  <button type="button" id="btn-trucker-add-trip" class="btn btn--accent-trucker btn--xs">+1 Viaje</button>
+                  <button type="button" id="btn-trucker-reset" class="btn btn--ghost btn--xs">Reiniciar</button>
+                </div>
+              </div>
+              <div class="session-metrics tabular">
+                <div>
+                  <span class="micro-label">Viajes sesion</span>
+                  <strong id="trucker-session-trips">0</strong>
+                </div>
+                <div>
+                  <span class="micro-label">Total acumulado</span>
+                  <strong id="trucker-session-earned" class="earned-val">$0</strong>
+                </div>
+              </div>
+            </div>
+
+            <details class="payout-details">
+              <summary class="payout-details__summary">
+                <span id="trucker-table-summary-label">Tabla de pagos S1 (Lvl 1 a 6) y unidades</span>
+                <span class="micro-label">Ver</span>
+              </summary>
+              <div class="payout-details__body">
+                <table class="payout-table tabular">
+                  <thead id="trucker-table-head">
+                    <tr>
+                      <th>Lvl</th>
+                      <th>Viajes</th>
+                      <th>Pago</th>
+                      <th>Drogas</th>
+                      <th>Armas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trucker-levels-tbody"></tbody>
+                </table>
+                <div id="trucker-vehicles" class="vehicles-strip"></div>
+              </div>
+            </details>
+
+            <div class="cmd-strip" id="trucker-cmd-strip" aria-label="Comandos rapidos de camionero">
+              <button type="button" class="cmd-btn" data-copy="/cargar camion">/cargar camion</button>
+              <button type="button" class="cmd-btn" data-copy="/arrancar">/arrancar</button>
+              <button type="button" class="cmd-btn" data-copy="/cp camionero">/cp camionero</button>
+              <button type="button" class="cmd-btn" data-copy="/abandonar carga">/abandonar carga</button>
+              <button type="button" class="cmd-btn" data-copy="/trabajo camionero">/trabajo camionero</button>
+            </div>
+          </section>
+        </aside>
+
+        <section id="map-stage" class="map-stage" aria-label="Mapa interactivo de San Andreas">
+          <canvas id="map-canvas" class="map-canvas"></canvas>
+
+          <div id="map-pick-banner" class="map-pick-banner" hidden>
+            <span>Hace clic en cualquier calle del mapa para fijar tu posicion actual.</span>
+            <button type="button" id="btn-cancel-pick-origin" class="btn btn--ghost btn--xs">Cancelar</button>
+          </div>
+
+          <div id="map-context-menu" class="context-menu" hidden>
+            <div id="ctx-coords-label" class="context-menu__header tabular">X 0 · Y 0</div>
+            <button type="button" class="context-menu__btn" data-ctx-action="set-origin">Estoy aca</button>
+            <button type="button" class="context-menu__btn" data-ctx-action="route-here">Ir hasta aca</button>
+            <button type="button" class="context-menu__btn" data-ctx-action="save-point">Guardar este punto</button>
+          </div>
+
+          <div id="map-telemetry" class="map-telemetry tabular">
+            <span id="telemetry-coords">X 0 · Y 0</span>
+            <span class="telemetry-sep" aria-hidden="true">·</span>
+            <span id="telemetry-region">San Andreas</span>
+            <span class="telemetry-sep" aria-hidden="true">·</span>
+            <span id="telemetry-zoom">1.00x</span>
+            <span class="telemetry-live" id="telemetry-live">
+              <span class="status-dot status-dot--sm" aria-hidden="true"></span>
+              <span>./data activo</span>
+            </span>
+            <span class="telemetry-sep" aria-hidden="true">·</span>
+            <span class="telemetry-credit">&copy; 2026 Lyra Zharkov</span>
+          </div>
+
+          <div id="toast-region" class="toast-region" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="popover-commands" class="commands-popover" popover="auto">
+    <div class="popover-head">
+      <strong>Comandos y atajos S1&#8209;FZ</strong>
+      <span class="micro-label">Clic para copiar</span>
+    </div>
+
+    <div class="popover-section">
+      <span class="micro-label">Atajos de teclado</span>
+      <div class="shortcut-grid">
+        <div class="shortcut-row"><kbd class="keycap keycap--xs">1</kbd><span>Modo Taxi</span></div>
+        <div class="shortcut-row"><kbd class="keycap keycap--xs">2</kbd><span>Modo Camionero</span></div>
+        <div class="shortcut-row"><kbd class="keycap keycap--xs">Ctrl+K</kbd><span>Foco busqueda</span></div>
+        <div class="shortcut-row"><kbd class="keycap keycap--xs">Enter</kbd><span>Calcular ruta</span></div>
+        <div class="shortcut-row"><kbd class="keycap keycap--xs">Esc</kbd><span>Limpiar filtro</span></div>
+        <div class="shortcut-row"><kbd class="keycap keycap--xs">Clic der.</kbd><span>Menu en mapa</span></div>
+      </div>
+    </div>
+
+    <div class="popover-section">
+      <span class="micro-label">Taxi S1</span>
+      <div class="popover-cmd-group">
+        <button type="button" class="cmd-btn" data-copy="/ficha 20">/ficha 20</button>
+        <button type="button" class="cmd-btn" data-copy="/ficha">/ficha</button>
+        <button type="button" class="cmd-btn" data-copy="/responder taxi">/responder taxi</button>
+        <button type="button" class="cmd-btn" data-copy="/gps">/gps</button>
+        <button type="button" class="cmd-btn" data-copy="/ayuda trabajos">/ayuda trabajos</button>
+      </div>
+    </div>
+
+    <div class="popover-section">
+      <span class="micro-label">Camionero S1</span>
+      <div class="popover-cmd-group">
+        <button type="button" class="cmd-btn" data-copy="/trabajo camionero">/trabajo camionero</button>
+        <button type="button" class="cmd-btn" data-copy="/cargar camion">/cargar camion</button>
+        <button type="button" class="cmd-btn" data-copy="/arrancar">/arrancar</button>
+        <button type="button" class="cmd-btn" data-copy="/cp camionero">/cp camionero</button>
+        <button type="button" class="cmd-btn" data-copy="/abandonar carga">/abandonar carga</button>
+      </div>
+    </div>
+
+    <div class="popover-section">
+      <span class="micro-label">Transportista S1 (DFT-30)</span>
+      <div class="popover-cmd-group">
+        <button type="button" class="cmd-btn" data-copy="/gps">/gps</button>
+        <button type="button" class="cmd-btn" data-copy="Si, en camino">Si, en camino</button>
+        <button type="button" class="cmd-btn" data-copy="/localizar">/localizar</button>
+        <button type="button" class="cmd-btn" data-copy="/llenar tanque">/llenar tanque</button>
+        <button type="button" class="cmd-btn" data-copy="/ayuda trabajos">/ayuda trabajos</button>
+      </div>
+    </div>
+
+    <div class="popover-section">
+      <span class="micro-label">Leyenda de iconos del mapa S1</span>
+      <div class="icon-legend-grid">
+        <div class="legend-item"><span class="legend-swatch legend-swatch--hospital"></span><span>Hospital</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--trabajo"></span><span>Trabajo</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--camionero"></span><span>Camionero (SF)</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--mecanico"></span><span>Mecanico (BB)</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--concesionaria"></span><span>Concesionaria</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--pizza"></span><span>Pizzeria</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--policia"></span><span>Comisaria</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--banco"></span><span>Banco</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--ropa"></span><span>Tienda de ropa</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--taller"></span><span>Taller Pay n Spray</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--gym"></span><span>Gimnasio</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--corazon"></span><span>Capilla / Corazon</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--calavera"></span><span>Bandas / Fabrica</span></div>
+        <div class="legend-item"><span class="legend-swatch legend-swatch--semaforo"></span><span>Punto Semaforo</span></div>
+      </div>
+    </div>
+
+    <div class="popover-foot">
+      <span>FZ&#8209;GPS v1.2 · &copy; 2026 Lyra Zharkov</span>
+      <span>100% externo (sin mods en GTA)</span>
+    </div>
+  </div>
+
+  <dialog id="dialog-add-place" class="place-dialog" closedby="any" aria-labelledby="dialog-add-title">
+    <form id="form-add-place" class="dialog-form" method="dialog">
+      <header class="dialog-head">
+        <div>
+          <span class="micro-label">Base editable ./data/taxi_locations.json</span>
+          <h2 id="dialog-add-title">Guardar punto en el mapa</h2>
+        </div>
+        <button type="button" id="btn-close-add-dialog" class="btn btn--ghost btn--xs" aria-label="Cerrar ventana">Cerrar</button>
+      </header>
+
+      <div class="dialog-body">
+        <div class="form-field">
+          <label for="place-nombre">Nombre del lugar</label>
+          <input
+            id="place-nombre"
+            name="nombre"
+            type="text"
+            required
+            minlength="2"
+            maxlength="64"
+            placeholder="Ej: Taller mecanico Willowfield"
+            aria-describedby="err-place-nombre"
+          >
+          <span id="err-place-nombre" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-field">
+            <label for="place-categoria">Categoria</label>
+            <select id="place-categoria" name="categoria" required aria-describedby="err-place-categoria">
+              <option value="rol">Rol</option>
+              <option value="trabajo">Trabajo</option>
+              <option value="salud">Salud</option>
+              <option value="pueblo">Pueblo</option>
+              <option value="barrio">Barrio</option>
+              <option value="ciudad">Ciudad</option>
+            </select>
+            <span id="err-place-categoria" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="place-region">Region</label>
+            <input
+              id="place-region"
+              name="region"
+              type="text"
+              required
+              minlength="2"
+              maxlength="48"
+              placeholder="Ej: Los Santos"
+              aria-describedby="err-place-region"
+            >
+            <span id="err-place-region" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-field">
+            <label for="place-x">Coordenada X</label>
+            <input
+              id="place-x"
+              name="x"
+              class="tabular"
+              type="number"
+              step="0.1"
+              min="-3000"
+              max="3000"
+              required
+              aria-describedby="err-place-x"
+            >
+            <span id="err-place-x" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="place-y">Coordenada Y</label>
+            <input
+              id="place-y"
+              name="y"
+              class="tabular"
+              type="number"
+              step="0.1"
+              min="-3000"
+              max="3000"
+              required
+              aria-describedby="err-place-y"
+            >
+            <span id="err-place-y" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="place-aliases">Aliases (separados por coma)</label>
+          <input
+            id="place-aliases"
+            name="aliases"
+            type="text"
+            maxlength="120"
+            placeholder="Ej: mecanico, taller sur"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="place-nota">Nota breve</label>
+          <input
+            id="place-nota"
+            name="nota"
+            type="text"
+            maxlength="140"
+            placeholder="Referencia util para despacho"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="place-icono">Icono en el mapa</label>
+          <select id="place-icono" name="icono">
+            <option value="">Sin icono (punto simple)</option>
+            <option value="hospital">Hospital (cruz roja)</option>
+            <option value="trabajo">Trabajo (persona naranja)</option>
+            <option value="camionero">Camionero (camion)</option>
+            <option value="mecanico">Mecanico (llave roja)</option>
+            <option value="concesionaria">Concesionaria (auto azul)</option>
+            <option value="pizza">Pizzeria (pizza)</option>
+            <option value="policia">Comisaria (baliza azul)</option>
+            <option value="banco">Banco (dolar verde)</option>
+            <option value="ropa">Tienda de ropa (remera)</option>
+            <option value="taller">Taller Pay n Spray (spray)</option>
+            <option value="gym">Gimnasio (pesa)</option>
+            <option value="corazon">Capilla / Corazon (rojo)</option>
+            <option value="calavera">Bandas / Fabrica (calavera)</option>
+            <option value="semaforo">Semaforo (3 luces amarillas)</option>
+          </select>
+        </div>
+
+        <label class="form-check-row" for="place-destacado">
+          <input id="place-destacado" name="destacado" type="checkbox" checked>
+          <span>Mostrar como pin destacado en el mapa</span>
+        </label>
+      </div>
+
+      <footer class="dialog-foot">
+        <button type="button" id="btn-cancel-add-place" class="btn btn--ghost">Cancelar</button>
+        <button type="submit" id="btn-submit-add-place" class="btn btn--accent-taxi">Guardar en data</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-confirm-delete" class="place-dialog place-dialog--compact" closedby="any" aria-labelledby="dialog-delete-title">
+    <div class="dialog-form">
+      <header class="dialog-head">
+        <div>
+          <span class="micro-label">Confirmar borrado</span>
+          <h2 id="dialog-delete-title">Borrar punto de Taxi</h2>
+        </div>
+        <button type="button" id="btn-close-delete-dialog" class="btn btn--ghost btn--xs" aria-label="Cerrar ventana">Cerrar</button>
+      </header>
+      <div class="dialog-body">
+        <p class="delete-confirm-text">Vas a borrar <strong id="delete-place-name"></strong> de <code>./data/taxi_locations.json</code>.</p>
+        <p class="delete-confirm-sub">El cambio se guarda al instante y se aplica en vivo.</p>
+      </div>
+      <footer class="dialog-foot">
+        <button type="button" id="btn-cancel-delete-place" class="btn btn--ghost">Cancelar</button>
+        <button type="button" id="btn-confirm-delete-place" class="btn btn--danger-solid">Borrar punto</button>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>

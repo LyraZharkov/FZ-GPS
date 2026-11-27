@@ -1,0 +1,46 @@
+[APORTE] FZ-GPS v1.2 - Mapa interactivo y GPS externo para Taxistas, Camioneros y Transportistas (FenixZone S1)
+
+Buenas! Arme una herramienta chica para Windows pensada sobre todo para los que arrancan de cero en FenixZone RP (como me paso a mi) y todavia no se saben de memoria todos los barrios, apodos de lugares ni atajos de Camionero y Transportista.
+
+Codigo fuente abierto y descargas oficiales en GitHub:
+https://github.com/Shyrunee/FZ-GPS
+Releases: https://github.com/Shyrunee/FZ-GPS/releases
+
+Es una app 100% EXTERNA al juego (hecha en Rust, portable, pesa ~5 MB). No mete ningun .lua, .asi ni CLEO en tu GTA San Andreas y no lee la memoria del juego, asi que no tiene ningun problema con el Anticheat.
+
+--- QUE TRAE ---
+
+1) MODO TAXISTA [Tecla 1]
+- Buscador tolerante a errores: aunque el pasajero o vos escriban apurado (ej: "labadero de ganto", "jim ganto", "mongomeri", "hpc", "bluberi"), encuentra el destino al instante entre 253 puntos, locales y barrios de todo San Andreas.
+- 14 tipos de iconos oficiales del mapa S1 en 56 puntos clave (hospitales, trabajos, camionero, mecanico, concesionarias, pizzerias, comisarias, bancos, ropa, talleres Pay 'n' Spray, gimnasio, capilla, bandas/fabricas y semaforos) con leyenda incluida en Comandos.
+- Rutas reales calle por calle sobre el mapa de GTA SA: haces clic derecho en cualquier calle para marcar "Estoy aca" y te traza el camino mas corto con distancia en km, tiempo estimado y calculo aproximado segun tu /ficha ($2 a $50).
+- Boton "Llegue": pasa tu destino actual a "Estoy aca" para encadenar el proximo viaje en un segundo.
+- Puntos propios: podes guardar lugares nuevos haciendo clic en el mapa, editarlos o borrarlos desde la misma app.
+
+2) MODO CAMIONERO [Tecla 2]
+- Las 11 entregas reales de FenixZone S1 desde Easter Basin (SF):
+  * Ropa (4 entregas: Rodeo Sur, Rodeo Norte, Downtown ZIP y Ganton Binco).
+  * Productos 24/7 (3 entregas: Mulholland Oeste, Temple Este e Idlewood/Unity).
+  * Armas / Armero (2 fabricas en Ocean Docks).
+  * Drogas (2 puntos: Centro de Reciclaje en East LS y fabrica este de Ocean Docks).
+- Marca el atajo del Tunel de Flint (-644 m ida y vuelta) y trae tabla de pagos de Nivel 1 a Nivel 6 + contador de viajes.
+
+3) SUBMODO TRANSPORTISTA DFT-30 [Dentro del Modo 2]
+- 5 ubicaciones clave (Sede en Aeropuerto LV, Wang Cars SF, Carga Cantera, Montgomery y Whitewood).
+- 7 recorridos verificados filtrados por Corto, Medio y Largo (Cantera -> Market / Doherty / Angel Pine / Esplanade North, Montgomery -> Whitewood, Whitewood -> Easter Basin y Sobell Rail Yards -> Ocean Docks).
+- Tabla de pagos de Nivel 1 a Nivel 6 ($2.150 a $2.900) con bonus VIP opcional, guia del ciclo de llamadas cada 5 min y comandos rapidos.
+
+4) PERSONALIZABLE Y COMODO PARA 2DO MONITOR
+- Modo "Siempre encima" para fijarlo en un costado.
+- Comandos rapidos copiables con 1 clic (/ficha, /responder taxi, /cargar camion, /cp camionero, /localizar, etc.).
+- Todos los lugares, rutas y colores viven en la carpeta "data" y se recargan en vivo si los editas.
+
+--- COMO USARLO ---
+1. Descarga FZ-GPS-v1.2-Windows-x64.zip y descomprimi toda la carpeta (no saques fz-gps.exe suelto: dejalo junto a WebView2Loader.dll y la carpeta data).
+2. Doble clic en fz-gps.exe.
+3. Si Windows muestra el aviso de SmartScreen ("Windows protegio su PC"), es normal porque es un proyecto comunitario sin firma comercial: toca "Mas informacion" y despues "Ejecutar de todas formas".
+
+Requisitos: Windows 10 o Windows 11 (64 bits). No requiere instalar Python, Rust ni ningun mod en GTA.
+
+Creado por Lyra Zharkov (Licencia MIT - uso libre para la comunidad).
+Si encuentran algun punto nuevo que convenga sumar para Taxistas o Transportistas, avisen y lo agregamos.
