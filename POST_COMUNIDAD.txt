@@ -5,8 +5,8 @@ Buenas gente, ¿todo bien?
 Les comparto un programita que me armé para Windows porque cuando arranqué de cero en S1 me volvía loca de Taxista cuando me tiraban lugares mal escritos por chat (`labadero de ganto`, `jim ganto`, `mongomeri`, `hpc`, `bluberi`) y todavía no me ubicaba bien en el mapa. Después le fui sumando las entregas de Camionero y las rutas de Transportista para el DFT-30.
 
 Lo subí abierto a GitHub por si alguien quiere revisar el código o bajarlo directo:
-Repo: https://github.com/Shyrunee/FZ-GPS
-Descarga (.zip listo para abrir): https://github.com/Shyrunee/FZ-GPS/releases
+Repo: https://github.com/LyraZharkov/FZ-GPS
+Descarga (.zip listo para abrir): https://github.com/LyraZharkov/FZ-GPS/releases
 
 Antes que nada, **es 100% externo al juego**. No mete ningún `.asi`, `.lua` ni CLEO en la carpeta del GTA, ni lee la memoria de `gta_sa.exe`, así que no van a tener ni un drama con el Anticheat.
 

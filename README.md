@@ -36,7 +36,7 @@ Trae un botón opcional de `Chatlog` para leer de costado el `chatlog.txt` de SA
 
 ## Cómo bajarlo y usarlo
 
-1. Bajate **`FZ-GPS-v1.2-Windows-x64.zip`** desde la parte de [Releases](https://github.com/Shyrunee/FZ-GPS/releases).
+1. Bajate **`FZ-GPS-v1.2-Windows-x64.zip`** desde la parte de [Releases](https://github.com/LyraZharkov/FZ-GPS/releases).
 2. Descomprimí **toda la carpeta** en cualquier lado (no saques el `.exe` solo; dejalo junto a `WebView2Loader.dll` y la carpeta `data/`).
 3. Abrí **`fz-gps.exe`**.
 4. Si Windows te frena con el cartel azul de SmartScreen ("Windows protegió su PC"), pasa porque es un exe chico sin firma paga de Microsoft: tocás **Más información** y después **Ejecutar de todas formas**.
